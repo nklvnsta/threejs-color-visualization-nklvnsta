@@ -1,58 +1,63 @@
-<p align="center">
-  <a href="https://vite.dev" target="_blank" rel="noopener noreferrer">
-    <img width="180" src="https://vite.dev/logo.svg" alt="Vite logo">
-  </a>
-</p>
-<br/>
-<p align="center">
-  <a href="https://npmjs.com/package/vite"><img src="https://img.shields.io/npm/v/vite.svg" alt="npm package"></a>
-  <a href="https://nodejs.org/en/about/previous-releases"><img src="https://img.shields.io/node/v/vite.svg" alt="node compatibility"></a>
-  <a href="https://github.com/vitejs/vite/actions/workflows/ci.yml"><img src="https://github.com/vitejs/vite/actions/workflows/ci.yml/badge.svg?branch=main" alt="build status"></a>
-  <a href="https://chat.vite.dev"><img src="https://img.shields.io/badge/chat-discord-blue?style=flat&logo=discord" alt="discord chat"></a>
-</p>
-<br/>
+# Three.js Color Visualization
 
-# Vite ⚡
+Проект для визуализации 3D сцен с использованием Three.js.
 
-> Next Generation Frontend Tooling
+## Установка и запуск
 
-- 💡 Instant Server Start
-- ⚡️ Lightning Fast HMR
-- 🛠️ Rich Features
-- 📦 Optimized Build
-- 🔩 Universal Plugin Interface
-- 🔑 Fully Typed APIs
+```bash
+npm install
+npm run dev
+```
 
-Vite (French word for "quick", pronounced [`/viːt/`](https://cdn.jsdelivr.net/gh/vitejs/vite@main/docs/public/vite.mp3), like "veet") is a new breed of frontend build tooling that significantly improves the frontend development experience. It consists of two major parts:
+Проект будет доступен по адресу `http://localhost:5173` (или другому порту, указанному Vite).
 
-- A dev server that serves your source files over [native ES modules](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules), with [rich built-in features](https://vite.dev/guide/features.html) and astonishingly fast [Hot Module Replacement (HMR)](https://vite.dev/guide/features.html#hot-module-replacement).
+## Структура проекта
 
-- A [build command](https://vite.dev/guide/build.html) that bundles your code with [Rollup](https://rollupjs.org), pre-configured to output highly optimized static assets for production.
+- `src/main.js` - основной файл с логикой Three.js сцены
+- `src/style.css` - стили для интерфейса
+- `index.html` - HTML структура страницы
 
-In addition, Vite is highly extensible via its [Plugin API](https://vite.dev/guide/api-plugin.html) and [JavaScript API](https://vite.dev/guide/api-javascript.html) with full typing support.
+## Часть 1 (part-1)
 
-[Read the Docs to Learn More](https://vite.dev).
+Реализованы следующие требования:
 
-## Packages
+- ✅ Сцена с навигацией камеры через OrbitControls
+- ✅ Включены тени (PCFSoftShadowMap)
+- ✅ Текстура в виде изображения (создана через Canvas, применена к кубу)
+- ✅ 3 источника света разных типов:
+  - DirectionalLight (направленный свет)
+  - PointLight (точечный свет)
+  - SpotLight (прожектор)
+- ✅ 4 объекта в сцене:
+  - Плоскость (BufferGeometry)
+  - Треугольная пирамида/тетраэдр (BufferGeometry)
+  - Куб с текстурой
+  - Сфера
+- ✅ HTML элементы управления:
+  - Слайдер интенсивности освещения
+  - Выбор цвета света
+  - Выбор цвета объекта (пирамиды)
 
-| Package                                         | Version (click for changelogs)                                                                                                    |
-| ----------------------------------------------- | :-------------------------------------------------------------------------------------------------------------------------------- |
-| [vite](packages/vite)                           | [![vite version](https://img.shields.io/npm/v/vite.svg?label=%20)](packages/vite/CHANGELOG.md)                                    |
-| [@vitejs/plugin-legacy](packages/plugin-legacy) | [![plugin-legacy version](https://img.shields.io/npm/v/@vitejs/plugin-legacy.svg?label=%20)](packages/plugin-legacy/CHANGELOG.md) |
-| [create-vite](packages/create-vite)             | [![create-vite version](https://img.shields.io/npm/v/create-vite.svg?label=%20)](packages/create-vite/CHANGELOG.md)               |
+## Теги Git
 
-## Contribution
+Проект помечен тегами для каждой части:
+- `part-1` - первая часть задания
 
-See [Contributing Guide](CONTRIBUTING.md).
+Для создания тега part-1 выполните:
+```bash
+git init
+git add .
+git commit -m "Part 1: Базовая сцена с освещением и управлением"
+git tag part-1
+```
 
-## License
+## Демонстрация
 
-[MIT](LICENSE).
+[Ссылка на демонстрацию будет добавлена после деплоя]
 
-## Sponsors
+## Технические детали
 
-<p align="center">
-  <a target="_blank" href="https://github.com/sponsors/yyx990803">
-    <img alt="sponsors" src="https://sponsors.vuejs.org/vite.svg?v2">
-  </a>
-</p>
+- **Three.js**: Используется для создания 3D сцены
+- **OrbitControls**: Для навигации камеры
+- **ESM модули**: Проект использует ES-модули
+- **Vite**: Инструмент сборки и разработки
